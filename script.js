@@ -16,6 +16,32 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
   }
 
+  /* ---------- Light / dark theme toggle ---------- */
+  const root = document.documentElement;
+  const themeToggle = $('#themeToggle');
+  const themeMeta = $('meta[name="theme-color"]');
+  function applyTheme(theme, save) {
+    root.setAttribute('data-theme', theme);
+    const dark = theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#000000' : '#ffffff');
+    if (save) { try { localStorage.setItem('theme', theme); } catch (e) { /* storage unavailable */ } }
+  }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  themeToggle.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    showToast(root.getAttribute('data-theme') === 'dark' ? 'Dark mode on' : 'Light mode on');
+  });
+  // Follow the system setting live, unless the visitor picked a theme themselves
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const onSystemChange = e => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) { /* ignore */ }
+    if (!saved) applyTheme(e.matches ? 'dark' : 'light', false);
+  };
+  if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
+
   /* ---------- Nav: scrollspy + sliding indicator ---------- */
   const bar = $('#bar');
   const nav = $('#nav');

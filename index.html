@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ibrahim Rasheed</title>
   <meta name="description" content="Ibrahim Rasheed, Computer Science and Machine Learning at Stony Brook University. I build AI tools that turn messy data into faster, smarter workflows." />
-  <meta name="theme-color" content="#1b2a4a" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231b2a4a'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='800' font-size='24' fill='white' text-anchor='middle'%3EIR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +15,10 @@
     (function () {
       var h = document.documentElement;
       h.classList.replace('no-js', 'js');
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      h.setAttribute('data-theme', dark ? 'dark' : 'light');
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.remove('static');
     })();
   </script>
@@ -37,6 +41,10 @@
         <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
       </nav>
       <div class="bar-right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
         <a class="btn-resume" href="assets/Ibrahim-Rasheed-Resume.pdf" target="_blank" rel="noopener">Resume<span class="sr-only"> (PDF, opens in new tab)</span></a>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -135,7 +143,7 @@
 
 
     <!-- ===== Highlights carousel ===== -->
-    <section class="section white" id="highlights" aria-labelledby="hlTitle">
+    <section class="section" id="highlights" aria-labelledby="hlTitle">
       <div class="wrap">
         <div class="highlights-head reveal">
           <div>
@@ -149,18 +157,7 @@
 
         <div class="carousel reveal d1" id="carousel" tabindex="0" role="region" aria-label="Experience, scroll sideways">
           <article class="h-card">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect x="20" y="20" width="280" height="160" rx="14" fill="#fff" opacity=".08"/>
-                <rect x="48" y="110" width="28" height="50" rx="6" fill="#9fb9ef"/>
-                <rect x="92" y="80" width="28" height="80" rx="6" fill="#9fb9ef"/>
-                <rect x="136" y="96" width="28" height="64" rx="6" fill="#9fb9ef"/>
-                <rect x="180" y="60" width="28" height="100" rx="6" fill="#9fb9ef"/>
-                <rect x="224" y="44" width="28" height="116" rx="6" fill="#9fb9ef"/>
-                <path d="M52 92 106 62 150 76 194 42 238 28" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="238" cy="28" r="6" fill="#ffffff"/>
-              </svg>
-            </div>
+            <div class="h-logo"><img src="assets/logos/stony-brook.svg" alt="Stony Brook University" width="354" height="59" loading="lazy" /><span>Career Center</span></div>
             <div class="h-body">
               <span class="h-tag">Aug 2026 – Present · Stony Brook Career Center</span>
               <h3>Data Analytics Intern</h3>
@@ -170,17 +167,7 @@
           </article>
 
           <article class="h-card">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect x="34" y="34" width="150" height="44" rx="14" fill="#fff" opacity=".9"/>
-                <rect x="50" y="50" width="90" height="10" rx="5" fill="#c9d2e4"/>
-                <rect x="136" y="92" width="150" height="44" rx="14" fill="#9fb9ef"/>
-                <rect x="152" y="108" width="100" height="10" rx="5" fill="#fff" opacity=".8"/>
-                <rect x="34" y="150" width="252" height="30" rx="10" fill="#fff" opacity=".12"/>
-                <circle cx="54" cy="165" r="6" fill="#ffffff"/>
-                <rect x="70" y="160" width="120" height="10" rx="5" fill="#fff" opacity=".6"/>
-              </svg>
-            </div>
+            <div class="h-logo"><img src="assets/logos/pro4ia.png" alt="Pro4ia" width="440" height="102" loading="lazy" /></div>
             <div class="h-body">
               <span class="h-tag">Summer 2026 · Pro4ia, New York</span>
               <h3>Systems &amp; AI Engineering Intern</h3>
@@ -190,15 +177,7 @@
           </article>
 
           <article class="h-card">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect x="70" y="36" width="180" height="104" rx="10" fill="#fff"/>
-                <rect x="84" y="50" width="152" height="76" rx="4" fill="#9fb9ef" opacity=".55"/>
-                <path d="M150 140 V160 M120 164 H200" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-                <circle cx="236" cy="54" r="16" fill="#1b2a4a" stroke="#fff" stroke-width="3"/>
-                <path d="M229 54 234 59 243 49" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
+            <div class="h-logo"><img src="assets/logos/stony-brook.svg" alt="Stony Brook University" width="354" height="59" loading="lazy" /><span>Division of Information Technology</span></div>
             <div class="h-body">
               <span class="h-tag">Jan 2026 – Present · Stony Brook University</span>
               <h3>DoIT Classroom Technology Readiness Technician</h3>
@@ -207,16 +186,7 @@
           </article>
 
           <article class="h-card">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <circle cx="112" cy="84" r="24" fill="#fff"/>
-                <path d="M72 154 C 72 124, 152 124, 152 154" fill="#fff"/>
-                <circle cx="208" cy="84" r="24" fill="#9fb9ef"/>
-                <path d="M168 154 C 168 124, 248 124, 248 154" fill="#9fb9ef"/>
-                <rect x="132" y="30" width="56" height="28" rx="10" fill="#fff" opacity=".9"/>
-                <path d="M150 58 158 66 162 58" fill="#fff" opacity=".9"/>
-              </svg>
-            </div>
+            <div class="h-logo"><img src="assets/logos/stony-brook.svg" alt="Stony Brook University" width="354" height="59" loading="lazy" /><span>Career Center</span></div>
             <div class="h-body">
               <span class="h-tag">Aug 2025 – May 2026 · Stony Brook Career Center</span>
               <h3>Peer Career Coach Intern</h3>
@@ -225,17 +195,7 @@
           </article>
 
           <article class="h-card">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect x="50" y="30" width="220" height="140" rx="12" fill="#fff"/>
-                <rect x="50" y="30" width="220" height="22" rx="12" fill="#c9d2e4"/>
-                <circle cx="66" cy="41" r="4" fill="#fff"/><circle cx="80" cy="41" r="4" fill="#fff"/><circle cx="94" cy="41" r="4" fill="#fff"/>
-                <rect x="66" y="66" width="120" height="14" rx="7" fill="#1b2a4a"/>
-                <rect x="66" y="88" width="80" height="10" rx="5" fill="#c9d2e4"/>
-                <rect x="66" y="112" width="88" height="42" rx="8" fill="#9fb9ef"/>
-                <rect x="166" y="112" width="88" height="42" rx="8" fill="#9fb9ef" opacity=".6"/>
-              </svg>
-            </div>
+            <div class="h-logo"><img src="assets/logos/stony-brook.svg" alt="Stony Brook University" width="354" height="59" loading="lazy" /><span>College of Engineering &amp; Applied Sciences</span></div>
             <div class="h-body">
               <span class="h-tag">Feb – Aug 2025 · SBU College of Engineering &amp; Applied Sciences</span>
               <h3>Frontend Developer Intern</h3>
@@ -244,14 +204,7 @@
           </article>
 
           <article class="h-card">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect x="70" y="44" width="110" height="34" rx="8" fill="#fff"/>
-                <rect x="90" y="84" width="130" height="34" rx="8" fill="#9fb9ef"/>
-                <rect x="70" y="124" width="96" height="34" rx="8" fill="#fff" opacity=".85"/>
-                <text x="236" y="112" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="34" fill="#fff">&lt;/&gt;</text>
-              </svg>
-            </div>
+            <div class="h-logo h-logo-text"><span class="org-name">Hewlett Summer Playschool</span></div>
             <div class="h-body">
               <span class="h-tag">Jul 2024 – Aug 2025 · Hewlett Summer Playschool</span>
               <h3>Coding/Gaming Instructor</h3>
@@ -261,13 +214,7 @@
           </article>
 
           <article class="h-card">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <path d="M160 60 C 130 46, 96 46, 70 56 V150 C 96 140, 130 140, 160 154 Z" fill="#fff"/>
-                <path d="M160 60 C 190 46, 224 46, 250 56 V150 C 224 140, 190 140, 160 154 Z" fill="#9fb9ef"/>
-                <path d="M210 24 215 36 228 37 218 45 221 58 210 51 199 58 202 45 192 37 205 36 Z" fill="#fff"/>
-              </svg>
-            </div>
+            <div class="h-logo h-logo-text"><span class="org-name">Self-employed</span></div>
             <div class="h-body">
               <span class="h-tag">Feb – Jun 2023 · Self-employed</span>
               <h3>Private Tutor</h3>
@@ -292,16 +239,7 @@
         <h3 class="sub-title reveal">Leadership</h3>
         <div class="lead-grid">
           <article class="h-card reveal">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <rect x="80" y="40" width="160" height="124" rx="12" fill="#fff"/>
-                <rect x="80" y="40" width="160" height="30" rx="12" fill="#c9d2e4"/>
-                <path d="M110 30 V50 M210 30 V50" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-                <g fill="#c9d2e4"><rect x="98" y="84" width="24" height="18" rx="4"/><rect x="132" y="84" width="24" height="18" rx="4"/><rect x="200" y="84" width="24" height="18" rx="4"/><rect x="98" y="112" width="24" height="18" rx="4"/><rect x="166" y="112" width="24" height="18" rx="4"/><rect x="200" y="112" width="24" height="18" rx="4"/><rect x="132" y="140" width="24" height="14" rx="4"/></g>
-                <rect x="166" y="84" width="24" height="18" rx="4" fill="#1b2a4a"/>
-                <rect x="132" y="112" width="24" height="18" rx="4" fill="#9fb9ef"/>
-              </svg>
-            </div>
+            <div class="h-logo"><img src="assets/logos/stony-brook.svg" alt="Stony Brook University" width="354" height="59" loading="lazy" /><span>Undergraduate Student Government</span></div>
             <div class="h-body">
               <span class="h-tag">Mar 2024 – Present · Undergraduate Student Government</span>
               <h3>Director of Events Management</h3>
@@ -311,14 +249,7 @@
           </article>
 
           <article class="h-card reveal d1">
-            <div class="h-visual" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none">
-                <path d="M40 150 H280" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-                <path d="M60 150 C 100 70, 220 70, 260 150" stroke="#9fb9ef" stroke-width="8" fill="none" stroke-linecap="round"/>
-                <path d="M100 150 V112 M130 150 V96 M160 150 V92 M190 150 V96 M220 150 V112" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="60" cy="150" r="10" fill="#fff"/><circle cx="260" cy="150" r="10" fill="#fff"/>
-              </svg>
-            </div>
+            <div class="h-logo"><img src="assets/logos/bridgeusa.png" alt="BridgeUSA" width="1100" height="240" loading="lazy" /><span>Stony Brook chapter</span></div>
             <div class="h-body">
               <span class="h-tag">Nov 2023 – Present · BridgeUSA at Stony Brook</span>
               <h3>President</h3>
@@ -331,7 +262,7 @@
     </section>
 
     <!-- ===== Skills bento ===== -->
-    <section class="section" id="skills" aria-labelledby="skillsTitle">
+    <section class="section white" id="skills" aria-labelledby="skillsTitle">
       <div class="wrap">
         <div class="reveal" style="margin-bottom:48px">
           <h2 class="big-title" id="skillsTitle">Skills &amp; Education</h2>
